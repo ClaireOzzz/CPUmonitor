@@ -84,7 +84,6 @@ cpustats* getStats(int *c) {
 
 cleanup:
 	if (fileptr) { fclose(fileptr); }
-	if (!sptr) { return NULL; }
 	return sptr;
 }
 
