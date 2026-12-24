@@ -33,14 +33,12 @@ int main(void) {
 
 	int matched = sscanf(s, "%f %f %f %d/%d %*d", &lstat.lav1, &lstat.lav2, &lstat.lav3, &lstat.running, &lstat.total);
 	//printf("matched: %d\n", matched);
-
-	if (matched != 5) { 
-		printf("matching failed\n");
-		fclose(fileptr);
-		return 1; 
-	}
 	
 	fclose(fileptr);
+	if (matched != 5) { 
+		printf("sscanf failed\n");
+		return 1; 
+	}
 
 	if (lstat.running <= 0 || lstat.total <= 0) {
 	    printf("bad or missing info\n");
